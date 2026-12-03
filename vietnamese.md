@@ -64,7 +64,7 @@ tọa lạc tại, nằm ẩn mình, thiên đường, điểm đến không th�
 
 ## Mượn uy tín (§17)
 
-nhiều chuyên gia cho rằng, giới chuyên môn đánh giá cao, theo các nghiên cứu gần đây, được nhiều người tin dùng, được truyền thông nhắc đến. Nêu tên nguồn hoặc bỏ câu.
+nhiều chuyên gia cho rằng, giới chuyên môn đánh giá cao, theo các nghiên cứu gần đây, được nhiều người tin dùng, được truyền thông nhắc đến. Nếu biết nguồn thật và nguồn nói gì thì nêu tên; nếu không thì bỏ claim không có cơ sở. Chỉ thiếu trích dẫn thì chưa phải dấu hiệu.
 
 ## Né "là" và "có" (§18)
 

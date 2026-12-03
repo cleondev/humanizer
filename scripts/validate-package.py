@@ -101,6 +101,8 @@ except json.JSONDecodeError as error:
     raise SystemExit(f"Fix the JSON in package.json: {error}")
 if NPM_PACKAGE.get("name") != "humanizer":
     raise SystemExit("Set the package.json name to humanizer")
+if "version" in NPM_PACKAGE:
+    raise SystemExit("Remove the version field from package.json; pi installs from git")
 if NPM_PACKAGE.get("pi", {}).get("skills") != ["./"]:
     raise SystemExit("Point the pi skill loader in package.json at the repo root")
 package_descriptions = {
@@ -158,13 +160,24 @@ if missing_patterns:
         f"{pattern_count}: {missing_patterns}"
     )
 
-# agents/openai.yaml has no YAML parser here, so check each required key by line.
+# No YAML parser here, so agents/openai.yaml keeps a restricted format: one
+# top-level interface: block of two-space-indented key: "double-quoted string".
 OPENAI_AGENT = read_package_file(ROOT / "agents" / "openai.yaml")
 if not OPENAI_AGENT.startswith("interface:\n"):
     raise SystemExit("Start agents/openai.yaml with an interface: block")
+interface: dict[str, str] = {}
+for line in OPENAI_AGENT.splitlines()[1:]:
+    if not line.strip():
+        continue
+    if not line.startswith("  "):
+        raise SystemExit(f"Keep agents/openai.yaml to the interface block: {line!r}")
+    entry = re.fullmatch(r'  ([a-z_]+): "((?:[^"\\]|\\["\\])*)"', line)
+    if entry is None:
+        raise SystemExit(f'Write each agents/openai.yaml entry as key: "text": {line!r}')
+    interface[entry.group(1)] = entry.group(2)
 for key in ("display_name", "short_description", "default_prompt"):
-    if not re.search(rf'(?m)^  {key}: "[^"]+"$', OPENAI_AGENT):
-        raise SystemExit(f"Give agents/openai.yaml a quoted, non-empty interface.{key}")
+    if not interface.get(key, "").strip():
+        raise SystemExit(f"Give agents/openai.yaml a non-empty interface.{key}")
 
 # SKILL.md tells the agent to read these files, so they must ship with it.
 for referenced in sorted(set(re.findall(r"`([a-z0-9-]+\.md)`", SKILL))):
