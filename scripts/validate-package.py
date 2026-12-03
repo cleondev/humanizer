@@ -95,13 +95,25 @@ skill_description = " ".join(
     ).group(1).split()
 )
 MARKETPLACE = json.loads(read_package_file(ROOT / ".claude-plugin" / "marketplace.json"))
+try:
+    NPM_PACKAGE = json.loads(read_package_file(ROOT / "package.json"))
+except json.JSONDecodeError as error:
+    raise SystemExit(f"Fix the JSON in package.json: {error}")
+if NPM_PACKAGE.get("name") != "humanizer":
+    raise SystemExit("Set the package.json name to humanizer")
+if NPM_PACKAGE.get("pi", {}).get("skills") != ["./"]:
+    raise SystemExit("Point the pi skill loader in package.json at the repo root")
 package_descriptions = {
     str(PLUGIN.get("description", "")),
     str(CURSOR_PLUGIN.get("description", "")),
+    str(NPM_PACKAGE.get("description", "")),
     *(str(plugin.get("description", "")) for plugin in MARKETPLACE.get("plugins", [])),
 }
-if len(package_descriptions) != 1 or not skill_description.startswith(
-    next(iter(package_descriptions))
+first_sentence = re.match(r"(.+?\.)(?:\s|$)", skill_description)
+if (
+    first_sentence is None
+    or len(package_descriptions) != 1
+    or next(iter(package_descriptions)) != first_sentence.group(1)
 ):
     raise SystemExit(
         "Use the first sentence of the SKILL.md description in every plugin manifest: "
@@ -145,6 +157,19 @@ if missing_patterns:
         f"Point every SKILL.md section reference at a pattern from 1 to "
         f"{pattern_count}: {missing_patterns}"
     )
+
+# agents/openai.yaml has no YAML parser here, so check each required key by line.
+OPENAI_AGENT = read_package_file(ROOT / "agents" / "openai.yaml")
+if not OPENAI_AGENT.startswith("interface:\n"):
+    raise SystemExit("Start agents/openai.yaml with an interface: block")
+for key in ("display_name", "short_description", "default_prompt"):
+    if not re.search(rf'(?m)^  {key}: "[^"]+"$', OPENAI_AGENT):
+        raise SystemExit(f"Give agents/openai.yaml a quoted, non-empty interface.{key}")
+
+# SKILL.md tells the agent to read these files, so they must ship with it.
+for referenced in sorted(set(re.findall(r"`([a-z0-9-]+\.md)`", SKILL))):
+    if not (ROOT / referenced).is_file():
+        raise SystemExit(f"SKILL.md refers to {referenced}, which does not exist")
 
 # Every word of SKILL.md is read on each use, so the budget is in words.
 skill_words = len(SKILL.split())

@@ -4,7 +4,7 @@
 
 Mỗi cụm từ đứng riêng lẻ chưa đủ để kết luận. Cụm nào được đánh dấu *mạnh* thì một lần xuất hiện đã đáng sửa. Các cụm còn lại chỉ sửa khi có thêm dấu hiệu khác trong cùng đoạn.
 
-Chi tiết cụ thể trong các câu "Sau" (ngày, con số) chỉ để minh họa. Khi sửa thật, chỉ thêm chi tiết có trong nguồn hoặc người viết cung cấp; không có thì viết câu đơn giản hơn. Nếu bỏ hết phần phóng đại mà chỉ còn vài ý mỏng, cứ để bản viết lại ngắn, rồi liệt kê ngay dưới bản cuối những chi tiết người viết nên bổ sung (con số, ngày, tên).
+Chi tiết cụ thể trong các câu "Sau" (ngày, con số) chỉ để minh họa. Quy tắc thêm chi tiết ở bước 2 trong `SKILL.md` áp dụng như cũ. Nếu bỏ hết phần phóng đại mà chỉ còn vài ý mỏng, cứ để bản viết lại ngắn, rồi (trừ embedded mode) liệt kê dưới bản cuối những chi tiết người viết nên bổ sung (con số, ngày, tên).
 
 ## Cấu trúc câu (§1 đến §8)
 
@@ -25,7 +25,7 @@ Chi tiết cụ thể trong các câu "Sau" (ngày, con số) chỉ để minh h
 
 **§7 Lặp đầu câu.** Nhiều câu liền nhau mở bằng "Bên cạnh đó", "Ngoài ra", "Hơn nữa", "Đồng thời", "Không những thế", "Điều này". Một đoạn có từ ba từ nối như vậy trở lên là dấu hiệu rõ. Gộp câu hoặc bỏ từ nối khi quan hệ giữa hai câu đã hiển nhiên.
 
-**§8 Gạch ngang.** Quy tắc giữ nguyên: bỏ — và – trong bản cuối. Tiếng Việt dùng dấu phẩy, dấu hai chấm hoặc ngoặc đơn tự nhiên hơn.
+**§8 Gạch ngang.** Quy tắc giữ nguyên: bỏ — và – trong bản cuối, trừ khi mẫu văn của người viết có dùng, và trừ khoảng số hoặc ngày (2024–2026). Tiếng Việt dùng dấu phẩy, dấu hai chấm hoặc ngoặc đơn tự nhiên hơn.
 
 ## Văn dịch và danh từ hóa (§11, riêng cho tiếng Việt)
 

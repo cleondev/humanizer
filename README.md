@@ -26,7 +26,7 @@ These are the most common signs of AI writing, and Humanizer rewrites any of the
 4. **A staged run-up:** "Here's the thing." "Honestly?" "The hard part is..."
 5. **Arguing with no one:** "I'm not saying X, but..."
 
-Humanizer checks for [26 patterns](#the-26-patterns) in all.
+Humanizer checks for [26 patterns](#the-26-patterns) in all. Text in Vietnamese also gets a Vietnamese phrase list and tells, in `vietnamese.md`.
 
 ## Installation
 
@@ -65,7 +65,7 @@ Download this repository as a ZIP (**Code → Download ZIP**) and upload it as a
 npx skills add blader/humanizer --global --agent '*'
 ```
 
-This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Omit `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not cover, copy `SKILL.md` into its skill folder.
+This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Omit `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not cover, copy `SKILL.md` and `vietnamese.md` into its skill folder.
 
 ## Usage
 
@@ -90,6 +90,12 @@ Humanize the prose in docs/launch-post.md
 ```
 
 Humanizer reads the current file in full before editing, including files it wrote earlier in the session. Its summary states how many sections it reviewed and names any it could not cover.
+
+To get a list of tells without a rewrite, ask for a review only:
+
+```
+Review docs/launch-post.md for AI tells, don't edit it
+```
 
 ### Match your voice
 

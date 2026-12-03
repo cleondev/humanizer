@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added `vietnamese.md`, which maps each pattern to Vietnamese phrases and adds Vietnamese-specific tells: translationese, nominalization, and title-case headings. `SKILL.md` points to it when the text is in Vietnamese.
+- Rewrites no longer add facts or feelings from outside the text. New details come only from the text, its sources, or the user, and the details in "After" examples are marked as illustrations.
+- Only §13, §17, and §26 may cut a claim, and each cut claim is listed after the final rewrite (except in embedded mode).
+- Code, commands, paths, URLs, data, exact quotations, and technical terms stay unchanged in every mode, not only in file mode.
+- Added an audit mode: a request for a review lists the tells with § numbers and fixes, and does not rewrite or write the file. Naming a file alone no longer triggers a write.
+- §8 keeps dashes in number and date ranges. §12 treats one common word such as "key" or "valuable" as weak alone.
+- `scripts/validate-package.py` now rejects an empty manifest description, checks `package.json` and `agents/openai.yaml`, and checks that `vietnamese.md` exists.
 - Tightened `SKILL.md` and `README.md` for clarity, concision, and readability. Reworded four "After" examples (§6, §13, §15, §25) so they read naturally and avoid stock academic phrasing.
 - Added "the part" as a stand-in to §4: "the hard part is X" stages X, and "the part that doesn't" or "the part worth sharing" points at something the text never names (#338).
 - `scripts/validate-package.py` now fails when a pattern number appears twice in `SKILL.md` or in the README tables. Before, the second one replaced the first and the check passed (#340).
